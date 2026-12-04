@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111321">
+    <title>SexPlayer — аудиоплеер</title>
+    <link rel="icon" type="image/png" href="assets/app-icon.png">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div id="custom-background" class="custom-background" aria-hidden="true"></div>
+    <div class="app-shell">
+      <img class="background-disc" src="assets/cover-disc.png" alt="" aria-hidden="true">
+      <img class="background-shattered-disc" src="assets/chrome-shattered-disc.png" alt="" aria-hidden="true">
+      <img class="background-emblem" src="assets/chrome-skull.png" alt="" aria-hidden="true">
+      <img class="background-portrait" src="assets/background-portrait.png" alt="" aria-hidden="true">
+      <header class="topbar">
+        <a class="brand" href="#overview" data-view="overview" aria-label="SexPlayer — главная">
+          <img class="brand-icon" src="assets/app-icon.png" alt="" aria-hidden="true">
+          <span>SexPlayer</span>
+        </a>
+        <div class="window-controls" aria-label="Управление окном">
+          <button type="button" data-window-control="compact" aria-label="Компактный режим" title="Компактный режим">▱</button>
+          <button type="button" data-window-control="minimize" aria-label="Свернуть">−</button>
+          <button type="button" data-window-control="maximize" aria-label="Развернуть">□</button>
+          <button type="button" data-window-control="close" aria-label="Закрыть">×</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <aside class="sidebar">
+          <nav class="side-nav" aria-label="Библиотека и настройки">
+            <button class="side-link is-active" type="button" data-view="overview" aria-current="page">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+              Главная
+            </button>
+            <button class="side-link" type="button" data-view="tracks">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18c0 1.7-1.6 3-3.5 3S2 20.7 2 19s1.6-3 3.5-3S9 16.3 9 18Zm12-2c0 1.7-1.6 3-3.5 3S14 17.7 14 16s1.6-3 3.5-3 3.5 1.3 3.5 3Z"/></svg>
+              Все треки
+            </button>
+            <button class="side-link" type="button" data-view="favorites">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
+              Избранное
+            </button>
+            <button class="side-link" type="button" data-view="settings">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z"/></svg>
+              Настройки
+            </button>
+          </nav>
+
+          <div class="side-divider"></div>
+          <div class="side-section-heading"><span class="side-label">ПЛЕЙЛИСТЫ</span><button type="button" class="side-add" aria-label="Создать плейлист" title="Создать плейлист" data-create-playlist>+</button></div>
+          <button class="playlist-shortcut" type="button" data-view="tracks"><span class="folder-icon"></span>Моя медиатека<span class="shortcut-count" id="sidebar-track-count">0</span></button>
+          <div id="user-playlists" class="user-playlists" aria-label="Созданные плейлисты"></div>
+          <div class="sidebar-bottom">
+            <button class="side-link settings-link" type="button" data-settings>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.7-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.7 1.4 2.4-1.4 1.1a7 7 0 0 1-.1 1.8Z"/></svg>
+              Настройки звука
+            </button>
+          </div>
+        </aside>
+
+        <main class="main-content" id="overview">
+          <div class="content-toolbar">
+            <div class="history-buttons"><button type="button" aria-label="Назад" disabled>‹</button><button type="button" aria-label="Вперёд" disabled>›</button></div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="library-search" type="search" placeholder="Поиск по медиатеке" aria-label="Поиск по медиатеке">
+            </label>
+          </div>
+
+          <div id="overview-view" class="view-panel" data-view-panel="overview">
+          <div class="feature-grid">
+            <section id="now-playing" class="now-card" aria-label="Сейчас играет">
+              <div id="artwork" class="artwork" aria-hidden="true">
+                <img id="cover-art" class="cover-art" alt="" hidden>
+                <span class="cover-placeholder"><img class="cover-vinyl" src="assets/cover-vinyl.png" alt=""><b id="cover-placeholder-title">SEX<br>PLAYER</b></span>
+              </div>
+              <div class="now-info">
+                <h2 id="track-title">Выберите трек</h2>
+                <p id="track-subtitle" class="track-subtitle"></p>
+                <div class="mini-waveform" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+            </section>
+
+            <section id="playlist" class="queue-card" aria-labelledby="playlist-heading">
+              <div class="queue-heading">
+                <div><h2 id="playlist-heading">Далее в очереди</h2><p><span id="track-count">0</span> треков</p></div>
+                <button class="add-button" type="button" data-open-files title="Добавить аудиофайлы" aria-label="Добавить аудиофайлы">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Добавить</span>
+                </button>
+              </div>
+              <div id="playlist-list" class="playlist-list" aria-live="polite">
+                <div class="empty-state"><span class="empty-icon">♫</span><p>Очередь пока пуста</p></div>
+              </div>
+            </section>
+          </div>
+          </div>
+
+          <section id="library-view" class="view-panel library-view" data-view-panel="tracks" hidden aria-labelledby="library-heading">
+            <header class="library-page-heading">
+              <div><h1 id="library-heading">Все треки</h1><p id="library-description" hidden></p></div>
+              <div class="library-page-actions">
+                <button class="library-action library-create-playlist" type="button" data-create-playlist>+ Плейлист</button>
+                <button id="back-to-albums" class="library-action" type="button" hidden>← Альбомы</button>
+                <button id="playlist-add-mode" class="library-action" type="button" hidden>Добавить треки</button>
+                <button class="library-action" type="button" data-open-folder hidden>Добавить папку</button>
+                <button class="library-action library-add-action" type="button" data-open-files>+ Добавить музыку</button>
+              </div>
+            </header>
+            <input id="folder-picker" class="visually-hidden" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,.mid,.midi,.wma,.amr" webkitdirectory multiple aria-label="Добавить папку с музыкой">
+            <div id="library-view-content" class="library-view-content"></div>
+          </section>
+
+          <section id="settings-view" class="view-panel settings-view" data-view-panel="settings" hidden aria-labelledby="settings-heading">
+            <header class="library-page-heading">
+              <div><h1 id="settings-heading">Настройки</h1></div>
+            </header>
+            <section id="appearance-settings" class="equalizer-card appearance-settings" aria-labelledby="appearance-heading">
+              <div class="equalizer-header">
+                <div><h2 id="appearance-heading">Тема оформления</h2></div>
+              </div>
+              <div class="theme-options" role="group" aria-label="Выбор темы оформления">
+                <button class="theme-option" type="button" data-theme-choice="chrome" aria-pressed="true">
+                  <span class="theme-preview theme-preview-chrome" aria-hidden="true"></span><span>Хром / серебро</span>
+                </button>
+              </div>
+              <div class="theme-customization">
+                <div class="theme-customization-heading"><h3>Все цвета интерфейса</h3><button id="reset-theme-customization" class="reset-button" type="button">Сбросить тему</button></div>
+                <div class="theme-controls">
+                  <label class="theme-color-control"><span>Основной цвет</span><input id="theme-primary" type="color" value="#e5eaee"></label>
+                  <label class="theme-color-control"><span>Дополнительный цвет</span><input id="theme-secondary" type="color" value="#9ba6ad"></label>
+                  <label class="theme-color-control"><span>Цвет фона</span><input id="theme-background" type="color" value="#151a1e"></label>
+                  <label class="theme-color-control"><span>Карточки и панели</span><input id="theme-surface" type="color" value="#343c42"></label>
+                  <label class="theme-color-control"><span>Боковая панель</span><input id="theme-sidebar" type="color" value="#242b30"></label>
+                  <label class="theme-color-control"><span>Панель плеера</span><input id="theme-player" type="color" value="#2b3238"></label>
+                  <label class="theme-color-control"><span>Основной текст</span><input id="theme-text" type="color" value="#f1f3f5"></label>
+                  <label class="theme-color-control"><span>Вторичный текст</span><input id="theme-muted" type="color" value="#b2bcc2"></label>
+                  <label class="theme-color-control"><span>Границы и разделители</span><input id="theme-border" type="color" value="#c5cdd2"></label>
+                  <label class="theme-color-control"><span>Цвет уведомлений</span><input id="theme-alert" type="color" value="#e39c9c"></label>
+                  <label class="theme-color-control"><span>Обложка-заглушка</span><input id="theme-artwork-start" type="color" value="#f0f3f5"></label>
+                  <label class="theme-color-control"><span>Цвет заглушки 2</span><input id="theme-artwork-end" type="color" value="#59656d"></label>
+                  <label class="theme-color-control"><span>Цвет иконки</span><input id="theme-icon-color" type="color" value="#d4dce1"></label>
+                  <label class="theme-color-control"><span>Цвет кнопок плеера</span><input id="theme-dock-control" type="color" value="#e1e6e9"></label>
+                  <label class="theme-opacity-control">
+                    <span><span>Прозрачность панелей</span><output id="theme-opacity-value">8%</output></span>
+                    <input id="theme-opacity" class="control-slider" type="range" min="0" max="55" step="1" value="8" aria-label="Прозрачность панелей">
+                    <small>Настройка сохраняется автоматически</small>
+                  </label>
+                </div>
+                <div class="background-customization">
+                  <h3>Собственный фон</h3>
+                  <div class="background-upload-row">
+                    <button id="choose-background" class="library-action" type="button">Выбрать фото или видео</button>
+                    <input id="background-file" type="file" accept="image/*,video/*" hidden>
+                    <span id="background-name" class="background-name">Фон по умолчанию</span>
+                    <button id="clear-background" class="reset-button" type="button" disabled>Убрать фон</button>
+                  </div>
+                  <label class="background-opacity-control">
+                    <span><span>Видимость фона</span><output id="background-opacity-value">100%</output></span>
+                    <input id="background-opacity" class="control-slider" type="range" min="0" max="100" step="1" value="100" aria-label="Видимость собственного фона">
+                    <small>Фон сохраняется для выбранной темы</small>
+                  </label>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <section id="equalizer-view" class="view-panel" data-view-panel="overview" aria-label="Эквалайзер и настройки звука">
+          <section id="equalizer" class="equalizer-card" aria-labelledby="eq-heading">
+            <div class="equalizer-header">
+              <div><h2 id="eq-heading">Эквалайзер</h2></div>
+              <label class="preset-label"><span class="visually-hidden">Пресет эквалайзера</span>
+                <select id="preset" aria-label="Пресет эквалайзера">
+                  <option value="custom">Свой</option><option value="flat">Flat</option><option value="bass">Bass boost</option><option value="vocal">Vocal</option><option value="treble">Treble</option><option value="rock">Rock</option><option value="jazz">Jazz</option><option value="electronic">Electronic</option>
+                </select>
+              </label>
+              <button id="reset-audio" class="reset-button" type="button">Сбросить</button>
+              <button id="eq-active" class="eq-toggle" type="button" aria-label="Включить эквалайзер" aria-pressed="true"><span class="eq-toggle-label">ВКЛ</span><span class="eq-toggle-track" aria-hidden="true"></span></button>
+            </div>
+            <details class="curve-details" open>
+              <summary>Настраиваемая кривая эквалайзера</summary>
+              <div class="eq-graph-wrap">
+                <svg id="eq-graph" class="eq-graph" viewBox="0 0 760 330" role="group" aria-label="График эквалайзера. Перетаскивайте точки мышью или стрелками клавиатуры.">
+                  <g class="eq-grid">
+                    <line x1="58" y1="28" x2="742" y2="28"></line><line x1="58" y1="84" x2="742" y2="84"></line><line x1="58" y1="140" x2="742" y2="140"></line><line x1="58" y1="196" x2="742" y2="196"></line><line x1="58" y1="252" x2="742" y2="252"></line>
+                    <line x1="58" y1="28" x2="58" y2="252"></line><line x1="195" y1="28" x2="195" y2="252"></line><line x1="332" y1="28" x2="332" y2="252"></line><line x1="468" y1="28" x2="468" y2="252"></line><line x1="605" y1="28" x2="605" y2="252"></line><line x1="742" y1="28" x2="742" y2="252"></line>
+                  </g>
+                  <g class="eq-axis-labels"><text x="49" y="32" text-anchor="end">+12</text><text x="49" y="88" text-anchor="end">+6</text><text x="49" y="144" text-anchor="end">0</text><text x="49" y="200" text-anchor="end">−6</text><text x="49" y="256" text-anchor="end">−12 дБ</text><text x="58" y="275" text-anchor="middle">20 Гц</text><text x="195" y="275" text-anchor="middle">100 Гц</text><text x="332" y="275" text-anchor="middle">500 Гц</text><text x="468" y="275" text-anchor="middle">2 кГц</text><text x="605" y="275" text-anchor="middle">8 кГц</text><text x="742" y="275" text-anchor="middle">20 кГц</text></g>
+                  <path id="eq-curve-fill" class="eq-curve-fill" d=""></path><path id="eq-curve" class="eq-curve" d=""></path><g id="eq-points"></g>
+                </svg>
+              </div>
+            </details>
+            <div class="equalizer-body">
+              <label class="preamp-control">
+                <span class="preamp-label">PREAMP</span>
+                <span class="preamp-dial" aria-hidden="true"></span>
+                <input id="preamp" class="control-slider preamp-slider" type="range" min="-12" max="12" step="0.5" value="0" aria-label="Предусиление в децибелах">
+                <output id="preamp-value">0 дБ</output>
+              </label>
+              <div class="fader-area">
+                <div class="fader-scale" aria-hidden="true"><span>+12</span><span>0</span><span>−12</span></div>
+                <div id="eq-bands" class="eq-bands"></div>
+                <div class="fader-caption"><span>Частота, Гц</span></div>
+              </div>
+            </div>
+          </section>
+
+          <details id="advanced-settings" class="advanced-settings">
+            <summary><span>Дополнительные настройки звука</span></summary>
+            <div class="audio-settings-grid">
+              <label class="audio-control">
+                <span class="control-caption"><span>Добротность (Q)</span><output id="q-value">1.0</output></span>
+                <input id="eq-q" class="control-slider" type="range" min="0.3" max="5" step="0.1" value="1" aria-label="Добротность полос эквалайзера">
+              </label>
+              <label class="audio-control">
+                <span class="control-caption"><span>Срез низких частот</span><output id="highpass-value">20 Гц</output></span>
+                <input id="highpass" class="control-slider" type="range" min="20" max="1000" step="1" value="20" aria-label="Частота среза низких частот">
+              </label>
+              <label class="audio-control">
+                <span class="control-caption"><span>Срез высоких частот</span><output id="lowpass-value">20 кГц</output></span>
+                <input id="lowpass" class="control-slider" type="range" min="1000" max="20000" step="100" value="20000" aria-label="Частота среза высоких частот">
+              </label>
+              <label class="audio-control">
+                <span class="control-caption"><span>Баланс каналов</span><output id="balance-value">По центру</output></span>
+                <input id="balance" class="control-slider" type="range" min="-1" max="1" step="0.01" value="0" aria-label="Баланс левого и правого каналов">
+              </label>
+              <label class="audio-control">
+                <span class="control-caption"><span>Ширина стерео</span><output id="stereo-value">100%</output></span>
+                <input id="stereo-width" class="control-slider" type="range" min="0" max="200" step="1" value="100" aria-label="Ширина стерео">
+              </label>
+              <label class="audio-control limiter-control">
+                <span class="limiter-heading"><span>Защита от перегрузки</span><span class="toggle"><input id="limiter" type="checkbox" checked aria-label="Включить ограничитель пиков"><span class="toggle-track"></span></span></span>
+              </label>
+            </div>
+          </details>
+
+          </section>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </main>
+      </div>
+
+      <footer class="player-dock" aria-label="Управление воспроизведением">
+        <div class="dock-track">
+          <div id="mini-artwork" class="mini-artwork" aria-hidden="true">
+            <span class="mini-vinyl">
+             <img class="mini-wheel" src="assets/chrome-wheel.png" alt="">
+             <span class="mini-vinyl-center"><img id="mini-cover-art" alt="" hidden></span>
+            </span>
+          </div>
+          <div class="dock-track-info"><strong id="mini-track-title">Нет трека</strong><span id="mini-track-subtitle"></span></div>
+        </div>
+        <div class="dock-controls">
+          <div class="dock-buttons">
+            <button id="previous" class="icon-button" type="button" aria-label="Предыдущий трек" title="Предыдущий трек">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 6l-10 6 10 6V6Z"/></svg>
+            </button>
+            <button id="play" class="play-button" type="button" aria-label="Воспроизвести" title="Воспроизвести" disabled>
+              <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+              <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM15 5h3v14h-3z"/></svg>
+            </button>
+            <button id="next" class="icon-button" type="button" aria-label="Следующий трек" title="Следующий трек">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 6l10 6-10 6V6Z"/></svg>
+            </button>
+          </div>
+          <div class="dock-timeline"><span id="current-time" class="time">0:00</span><input id="seek" class="range seek" type="range" min="0" max="1000" value="0" aria-label="Позиция воспроизведения" disabled><span id="duration" class="time">0:00</span></div>
+        </div>
+        <div class="dock-volume">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M18 5.5a9 9 0 0 1 0 13"/></svg>
+          <input id="volume" class="range volume-range" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость">
+        </div>
+      </footer>
+      <dialog id="playlist-dialog" class="playlist-dialog" aria-labelledby="playlist-dialog-heading">
+        <form id="playlist-form">
+          <h2 id="playlist-dialog-heading">Новый плейлист</h2>
+          <label for="playlist-name">Название</label>
+          <input id="playlist-name" name="playlist-name" type="text" maxlength="48" autocomplete="off" required>
+          <p id="playlist-form-error" class="playlist-form-error" role="status" aria-live="polite"></p>
+          <div class="playlist-dialog-actions">
+            <button type="button" class="library-action" data-cancel-playlist>Отмена</button>
+            <button type="submit" class="library-action library-add-action">Создать</button>
+          </div>
+        </form>
+      </dialog>
+      <dialog id="theme-reset-dialog" class="playlist-dialog" aria-labelledby="theme-reset-heading">
+        <form class="theme-reset-form" method="dialog">
+          <h2 id="theme-reset-heading">Сбросить настройки темы?</h2>
+          <p id="theme-reset-message"></p>
+          <div class="playlist-dialog-actions">
+            <button id="cancel-theme-reset" type="button" class="library-action">Отмена</button>
+            <button id="confirm-theme-reset" type="button" class="library-action library-add-action">Сбросить</button>
+          </div>
+        </form>
+      </dialog>
+      <input id="file-picker" class="visually-hidden" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,.webm,.aif,.aiff,.mid,.midi,.wma,.amr" multiple>
+      <audio id="audio" preload="metadata"></audio>
+      <div class="starfield" aria-hidden="true"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

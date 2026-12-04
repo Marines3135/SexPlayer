@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SexPlayer</AssemblyName>
+    <RootNamespace>SexPlayer.Desktop</RootNamespace>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>..\assets\sexplayer-icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3650.58" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\index.html" Link="wwwroot\index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\styles.css" Link="wwwroot\styles.css" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\app.js" Link="wwwroot\app.js" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\app-icon.png" Link="wwwroot\assets\app-icon.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\sexplayer-icon.png" Link="wwwroot\assets\sexplayer-icon.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\neural-lattice.png" Link="wwwroot\assets\neural-lattice.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\cover-disc.png" Link="wwwroot\assets\cover-disc.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\cover-engraved-disc.png" Link="wwwroot\assets\cover-engraved-disc.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\cover-vinyl.png" Link="wwwroot\assets\cover-vinyl.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\chrome-starfield.png" Link="wwwroot\assets\chrome-starfield.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\chrome-skull.png" Link="wwwroot\assets\chrome-skull.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\chrome-shattered-disc.png" Link="wwwroot\assets\chrome-shattered-disc.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\chrome-wheel.png" Link="wwwroot\assets\chrome-wheel.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Content Include="..\assets\background-portrait.png" Link="wwwroot\assets\background-portrait.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="Always" />
+    <Resource Include="..\assets\sexplayer-icon.ico" Link="Assets\sexplayer-icon.ico" />
+  </ItemGroup>
+</Project>
